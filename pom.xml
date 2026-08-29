@@ -17,7 +17,9 @@
     <packaging>pom</packaging>
 
     <name>TorresTrace</name>
-    <description>Spring Boot starter for secure API request and response capture, storage, inspection, and replay.</description>
+    <description>
+        Spring Boot starter for secure API request and response capture, storage, inspection, and replay.
+    </description>
     <url>https://github.com/rjaycarl/TorresTrace</url>
 
     <licenses>
@@ -93,12 +95,23 @@
         </pluginManagement>
         <plugins>
             <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.2.7</version>
+
                 <configuration>
-                    <!-- This prevents the library from being an executable jar -->
-                    <skip>true</skip>
+                    <keyname>08E455FD198C4BC8</keyname>
                 </configuration>
+
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
