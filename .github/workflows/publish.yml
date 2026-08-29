@@ -2,7 +2,7 @@ name: Publish to Maven Central
 
 on:
   push:
-    tags: ['v*']
+    tags: [ 'v*' ]
   workflow_dispatch:
 
 permissions:
@@ -11,8 +11,10 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - name: Set up JDK 21 and publishing credentials
         uses: actions/setup-java@v4
         with:
@@ -24,6 +26,7 @@ jobs:
           server-password: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           gpg-passphrase: GPG_PASSPHRASE
+
       - name: Publish release
         run: ./mvnw --batch-mode --activate-profiles release deploy
         env:
