@@ -39,7 +39,7 @@ class GlobalExceptionHandlerTest {
     @Test
     void rendersMissingRoutesAs404Responses() {
         MockHttpServletRequest request = new MockHttpServletRequest("GET", "/api/v1/torres-trace");
-        var response = handler.handleNoResourceFound(new NoResourceFoundException(HttpMethod.GET, "/api/v1/torres-trace"), request);
+        var response = handler.handleNoResourceFound(new NoResourceFoundException(HttpMethod.GET, "/api/v1/torres-trace", "/api/v1/torres-trace"), request);
 
         assertThat(response.getStatusCode().value()).isEqualTo(404);
         assertThat(response.getBody().error()).isEqualTo("NOT_FOUND");

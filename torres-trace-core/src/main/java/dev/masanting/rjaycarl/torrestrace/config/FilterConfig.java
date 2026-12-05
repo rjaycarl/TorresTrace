@@ -41,9 +41,9 @@ public class FilterConfig {
      */
     @Bean
     @ConditionalOnProperty(prefix = "torres-trace", name = "enabled", havingValue = "true", matchIfMissing = true)
-    public FilterRegistrationBean<TorresTraceRequestResponseWrapperFilter> traceWrapperFilter() {
+    public FilterRegistrationBean<TorresTraceRequestResponseWrapperFilter> traceWrapperFilter(TorresTraceProperties properties) {
         FilterRegistrationBean<TorresTraceRequestResponseWrapperFilter> registrationBean =
-                new FilterRegistrationBean<>(new TorresTraceRequestResponseWrapperFilter());
+                new FilterRegistrationBean<>(new TorresTraceRequestResponseWrapperFilter(properties.getMaxPayloadSize()));
         registrationBean.setOrder(1); // ensure filter runs early
         return registrationBean;
     }
