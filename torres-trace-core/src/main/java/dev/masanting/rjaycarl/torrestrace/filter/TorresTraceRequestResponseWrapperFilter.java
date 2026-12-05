@@ -52,6 +52,12 @@ import java.io.IOException;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class TorresTraceRequestResponseWrapperFilter extends OncePerRequestFilter {
 
+    private final int requestContentCacheLimit;
+
+    public TorresTraceRequestResponseWrapperFilter(int requestContentCacheLimit) {
+        this.requestContentCacheLimit = requestContentCacheLimit;
+    }
+
     /**
      * Wraps the request and response for caching, removes old trace attributes,
      * and ensures the response body is copied back after filter chain execution.
@@ -69,7 +75,7 @@ public class TorresTraceRequestResponseWrapperFilter extends OncePerRequestFilte
         request.removeAttribute("X-TorresTraceStartTime");
         request.removeAttribute("dev.masanting.torrestrace.INTERNAL_AUTHORIZED");
 
-        var wrappedRequest = (request instanceof ContentCachingRequestWrapper req) ? req : new ContentCachingRequestWrapper(request);
+        var wrappedRequest = (request instanceof ContentCachingRequestWrapper req) ? req : new ContentCachingRequestWrapper(request, Math.max(1, requestContentCacheLimit));
         var wrappedResponse = (response instanceof ContentCachingResponseWrapper res) ? res : new ContentCachingResponseWrapper(response);
 
         try {

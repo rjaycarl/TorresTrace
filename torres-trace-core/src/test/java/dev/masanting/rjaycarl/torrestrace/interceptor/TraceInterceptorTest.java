@@ -34,7 +34,7 @@ class TraceInterceptorTest {
         MockHttpServletRequest rawRequest = new MockHttpServletRequest("POST", "/orders");
         rawRequest.setCharacterEncoding(StandardCharsets.UTF_8.name());
         rawRequest.setContent("request-body".getBytes(StandardCharsets.UTF_8));
-        ContentCachingRequestWrapper request = new ContentCachingRequestWrapper(rawRequest);
+        ContentCachingRequestWrapper request = new ContentCachingRequestWrapper(rawRequest, properties.getMaxPayloadSize());
         request.getInputStream().readAllBytes();
         request.setAttribute("X-TorresTraceStartTime", System.currentTimeMillis() - 50);
 
@@ -65,7 +65,7 @@ class TraceInterceptorTest {
         TraceInterceptor interceptor = new TraceInterceptor(storageService, new TorresTraceProperties());
         MockHttpServletRequest rawRequest = new MockHttpServletRequest("GET", "/orders");
         rawRequest.addHeader("X-TorresTrace-Replay", "true");
-        ContentCachingRequestWrapper request = new ContentCachingRequestWrapper(rawRequest);
+        ContentCachingRequestWrapper request = new ContentCachingRequestWrapper(rawRequest, new TorresTraceProperties().getMaxPayloadSize());
         ContentCachingResponseWrapper response = new ContentCachingResponseWrapper(new MockHttpServletResponse());
         HandlerMethod handler = new HandlerMethod(new TestController(), TestController.class.getMethod("handle"));
 
@@ -81,7 +81,7 @@ class TraceInterceptorTest {
         StorageService storageService = mock(StorageService.class);
         TraceInterceptor interceptor = new TraceInterceptor(storageService, properties);
 
-        ContentCachingRequestWrapper request = new ContentCachingRequestWrapper(new MockHttpServletRequest("GET", "/orders"));
+        ContentCachingRequestWrapper request = new ContentCachingRequestWrapper(new MockHttpServletRequest("GET", "/orders"), properties.getMaxPayloadSize());
         request.setAttribute("X-TorresTraceStartTime", System.currentTimeMillis() - 5);
         ContentCachingResponseWrapper response = new ContentCachingResponseWrapper(new MockHttpServletResponse());
 
@@ -99,7 +99,7 @@ class TraceInterceptorTest {
 
         MockHttpServletRequest rawRequest = new MockHttpServletRequest("GET", "/orders");
         rawRequest.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        ContentCachingRequestWrapper request = new ContentCachingRequestWrapper(rawRequest);
+        ContentCachingRequestWrapper request = new ContentCachingRequestWrapper(rawRequest, properties.getMaxPayloadSize());
         request.setAttribute("X-TorresTraceStartTime", System.currentTimeMillis() - 5);
         ContentCachingResponseWrapper response = new ContentCachingResponseWrapper(new MockHttpServletResponse());
 
